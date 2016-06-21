@@ -186,3 +186,73 @@ f(1, 2, ...params) === 9
 var str = "foo"
 var chars = [ ...str ] // [ "f", "o", "o" ]
 ```
+
+# Enhanced Object Properties
+
+## Property Shorthand
+
+**ES5**
+
+```js
+obj = { x: x, y: y };
+```
+
+**ES6**
+
+```js
+obj = { x, y }
+```
+
+## Computed Property Names
+
+**ES5**
+
+```js
+var obj = {
+    foo: "bar"
+};
+obj[ "baz" + quux() ] = 42;
+```
+
+**ES6**
+
+```js
+let obj = {
+    foo: "bar",
+    [ "baz" + quux() ]: 42
+}
+```
+
+## Method Properties
+
+**ES5**
+
+```js
+obj = {
+    foo: function (a, b) {
+        …
+    },
+    bar: function (x, y) {
+        …
+    },
+    //  quux: no equivalent in ES5
+    …
+};
+```
+
+**ES6**
+
+```js
+obj = {
+    foo (a, b) {
+        …
+    },
+    bar (x, y) {
+        …
+    },
+    *quux (x, y) {
+        …
+    }
+}
+```
+
